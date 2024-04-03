@@ -191,8 +191,15 @@ export const qwikLoader = (doc: Document, hasInitialized?: number) => {
     win.qwikevents = {
       push: (...e: string[]) => push(e),
     };
-    addEventListener(doc, 'readystatechange', processReadyStateChange);
-    processReadyStateChange();
+    if (document.querySelector('[name="astro-view-transitions-enabled"][content="true"]')) {
+      addEventListener(doc, 'astro:page-load', () => {
+        hasInitialized = 0;
+        processReadyStateChange();
+      });
+    } else {
+      addEventListener(doc, 'readystatechange', processReadyStateChange);
+      processReadyStateChange();
+    }
   }
 };
 
